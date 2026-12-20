@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="launcher_background">#22242A</color>
+
+    <style name="Theme.JustShootCamera.Starting" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <!-- Older Android versions draw this directly. Android 12+ uses a solid window color for its splash. -->
+        <item name="android:windowBackground">@color/launcher_background</item>
+    </style>
+</resources>
