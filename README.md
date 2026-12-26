@@ -76,7 +76,23 @@ On Windows PowerShell, replace `sh ./gradlew` with `.\gradlew.bat`.
 
 Verify camera behavior and hardware lifecycle on a physical Android phone. [Contribution and verification guide](CONTRIBUTING.md)
 
-[Android CI](.github/workflows/android-ci.yml) checks pull requests and pushes to `main`. It builds the debug app and instrumentation APK, runs both local suites and checks app lint (`sh ./gradlew :androidApp:lintDebug`). Scheduled Monday runs and manual dispatches also run the connected suite on an API 36 emulator.
+## Android CI
+
+[Android CI](.github/workflows/android-ci.yml) runs on pull requests and again on pushes to `main`, including merges. A newer run for the same PR cancels the older run. Manual runs and pushes to `main` run independently.
+
+| Trigger | Debug build, local tests, app lint and instrumentation APK | API 36 emulator tests |
+| --- | --- | --- |
+| PR or push to `main` with a change outside the list below | Run | Skip |
+| PR or push to `main` with only the listed files changed | Skip | Skip |
+| Manual run | Run | Run when selected |
+
+Automatic runs compare the entire PR or push. Only changes confined to `docs/**`, root-level `README.md`, `AGENTS.md`, `CONTRIBUTING.md`, `LICENSE`, `.gitignore` and `.github/PULL_REQUEST_TEMPLATE.md` can skip the build. Detection and the final **CI result** still run. Workflow changes and unknown paths trigger the build.
+
+### Run CI manually
+
+Once the workflow is on the default branch, open **Actions → Android CI → Run workflow** on GitHub. Select the branch, optionally check **Run instrumented tests on the API 36 emulator**, then click **Run workflow**. Manual runs bypass file filtering. There is no weekly schedule.
+
+To run app lint locally, use `sh ./gradlew :androidApp:lintDebug`.
 
 See the [development workflow](docs/DEVELOPMENT_WORKFLOW.md) and [coverage audit](docs/TEST_COVERAGE.md) for acceptance criteria, independent review and hardware checks.
 

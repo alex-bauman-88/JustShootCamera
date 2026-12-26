@@ -10,7 +10,7 @@ For complex changes or risks to user photos, permissions, location, consent, cam
 
 ## Verification before review
 
-The maintainer handles verification by default. To conserve tokens, AI agents stop after the requested edits and perform checks or a separate review only on explicit request. This applies throughout the staged workflow. Automatic CI runs remain enabled.
+The maintainer handles verification by default. To conserve tokens, AI agents stop after the requested edits and perform checks or a separate review only on explicit request. This applies throughout the staged workflow. See [Android CI](README.md#android-ci) for automatic PR and post-merge checks. To run connected tests on GitHub, [start a manual run](README.md#run-ci-manually) on the PR branch with the emulator option enabled.
 
 For code changes run the debug build, both local test tasks and app lint. Run connected tests for changes to Android adapters, JPEG processing, gestures or navigation. Check camera behavior on a physical phone. Include model, Android version, steps and observed results. Record missing evidence and arrange verification before merging affected behavior.
 

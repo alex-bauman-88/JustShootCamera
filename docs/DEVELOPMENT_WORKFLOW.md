@@ -26,12 +26,12 @@ Start a fresh review with the original requirements, approved baseline, complete
 
 ## 5. Verify the candidate and merge
 
-Run [Android CI](../.github/workflows/android-ci.yml) on the candidate and record the revision. Verify hardware scenarios on a physical phone. Document unresolved risks in the [PR](../.github/PULL_REQUEST_TEMPLATE.md). The maintainer decides whether the evidence supports merging. Recheck affected stages after changes.
+Record the revision and the [CI result](../README.md#android-ci) for the candidate. Check which jobs ran. When instrumentation is relevant, record a [manual emulator run](../README.md#run-ci-manually) for the same revision or a connected device run. After merging, check the separate run on `main` for integration failures. Verify hardware scenarios on a physical phone. Document unresolved risks in the [PR](../.github/PULL_REQUEST_TEMPLATE.md). The maintainer decides whether the evidence supports merging. Recheck affected stages after changes.
 
 ## Repository protections
 
 Fresh sessions reduce shared assumptions. They cannot enforce access controls. The following are maintainer configuration options outside this checkout.
 
-- Protect `main` against direct pushes and require successful checks and independent review where available. Require renewed review after changes.
+- Protect `main` against direct pushes. In the branch ruleset, require **CI result** and independent review where available. The final job checks detection and all expected jobs, including whether a skip was intentional. Leave the conditional build and emulator jobs optional in the ruleset. Require renewed review after changes.
 - Require trusted review for specs, tests, Gradle configuration, the wrapper and workflows. Assign owners only to people who can actually review those paths.
 - PR jobs run candidate code. For stronger assurance, verify the exact candidate on an isolated runner using trusted test inputs and a workflow controlled outside the candidate branch. Check test discovery and results against the approved baseline. Keep signing credentials out of verification jobs.

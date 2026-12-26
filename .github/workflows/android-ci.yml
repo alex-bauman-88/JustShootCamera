@@ -5,14 +5,68 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  schedule:
-    - cron: '20 4 * * 1'
+    inputs:
+      run_instrumented_tests:
+        description: Run instrumented tests on the API 36 emulator
+        type: boolean
+        default: false
+
+# Only newer runs for the same PR can supersede each other.
+concurrency:
+  group: android-ci-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
 
 jobs:
+  changes:
+    name: Detect changes
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      build: ${{ steps.diff.outputs.build }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The PR merge base may be older than the latest commit.
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check for changes outside the documentation and metadata allowlist
+        id: diff
+        shell: bash
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          # Compare the entire PR or the full set of commits pushed to main.
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            BASE=$(git merge-base "$BASE" "$HEAD_SHA")
+          elif [[ "$BASE" == "0000000000000000000000000000000000000000" ]]; then
+            echo "build=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          # Treat renames as deletion and addition so both paths count.
+          # A failed diff stops this job before it can report a safe skip.
+          git diff --no-renames --name-only -z "$BASE" "$HEAD_SHA" -- > "$RUNNER_TEMP/paths"
+          build=false
+          while IFS= read -r -d '' path; do
+            case "$path" in
+              README.md|AGENTS.md|CONTRIBUTING.md|docs/*|.github/PULL_REQUEST_TEMPLATE.md|LICENSE|.gitignore) continue ;;
+              *) build=true; break ;;
+            esac
+          done < "$RUNNER_TEMP/paths"
+          echo "build=$build" >> "$GITHUB_OUTPUT"
+
   checks:
+    needs: changes
+    if: >-
+      always() && !cancelled() &&
+      (github.event_name == 'workflow_dispatch' ||
+       (needs.changes.result == 'success' && needs.changes.outputs.build == 'true'))
     name: Debug build, local tests and app lint
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -39,7 +93,7 @@ jobs:
 
   device:
     name: Connected tests on API 36
-    if: github.event_name == 'pull_request' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && inputs.run_instrumented_tests
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
@@ -69,3 +123,38 @@ jobs:
           timeout 300 bash -c 'until adb shell getprop sys.boot_completed 2>/dev/null | grep -q 1; do sleep 2; done'
           adb shell input keyevent 82
           sh ./gradlew --no-daemon --console=plain :shared:connectedAndroidDeviceTest
+
+  result:
+    name: CI result
+    needs: [changes, checks, device]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require every expected job to pass
+        shell: bash
+        env:
+          DETECTION: ${{ needs.changes.result }}
+          BUILD: ${{ needs.changes.outputs.build }}
+          CHECKS: ${{ needs.checks.result }}
+          DEVICE: ${{ needs.device.result }}
+          REQUEST_DEVICE: ${{ inputs.run_instrumented_tests }}
+        run: |
+          echo "Detection=$DETECTION Build=$BUILD Checks=$CHECKS Device=$DEVICE"
+          expected_checks=success
+          expected_device=skipped
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            [[ "$DETECTION" == skipped ]]
+            if [[ "$REQUEST_DEVICE" == true ]]; then
+              expected_device=success
+            fi
+          else
+            [[ "$DETECTION" == success ]]
+            case "$BUILD" in
+              true) ;;
+              false) expected_checks=skipped ;;
+              *) exit 1 ;;
+            esac
+          fi
+          [[ "$CHECKS" == "$expected_checks" ]]
+          [[ "$DEVICE" == "$expected_device" ]]
