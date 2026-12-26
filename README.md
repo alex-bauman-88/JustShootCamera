@@ -33,7 +33,8 @@ All three presets share the same capture framing. The app scales the JPEG down w
 | Dependency injection | Koin 4.2.2 and Koin Compiler Plugin, with explicit modules and constructor injection |
 | Android camera and media | AndroidX Activity Compose, CameraX 1.7.0 with Camera2 and Compose viewfinder, MediaStore, AndroidX ExifInterface, Coil 3, Android location APIs |
 | Advertising and consent | Google Mobile Ads SDK with AdMob test banner and rewarded ads, Google User Messaging Platform (UMP) |
-| Build and delivery | Gradle 9.1 Wrapper, Kotlin DSL, Version Catalog, AGP 9.0.1, Android KMP library plugin, GitHub Actions and GitHub Releases |
+| Build | Gradle 9.1 Wrapper, Kotlin DSL, Version Catalog, AGP 9.0.1, Android KMP library plugin |
+| CI/CD | GitHub Actions, automated builds, unit and instrumented tests, Android Lint, release signing, GitHub Releases |
 | Testing | Kotlin Test, JUnit 4, kotlinx-coroutines-test, MockK, AndroidX Test, Compose UI Test, Espresso |
 
 [Gradle version catalog](gradle/libs.versions.toml)

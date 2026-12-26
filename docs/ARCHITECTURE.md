@@ -37,4 +37,6 @@ The Android entry point combines shared and platform modules using Koin with Koi
 
 ## Verification
 
+The maintainer handles verification by default. To conserve tokens, AI agents stop after implementation and run only checks explicitly requested by the user.
+
 Use shared tests for domain rules and ViewModel state. Use Android host and instrumentation tests for adapter behavior. Verify camera capability, capture, and hardware lifecycle on a physical phone. See the [README](../README.md#build-and-test) for commands.

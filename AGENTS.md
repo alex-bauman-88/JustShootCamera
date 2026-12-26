@@ -19,14 +19,16 @@ Android phones are supported. iOS support is planned. `:androidApp` owns Android
 
 ## Verify changes
 
-Run the relevant Gradle Wrapper commands from the root. In PowerShell replace `sh ./gradlew` with `.\gradlew.bat`.
+For implementation tasks, make the requested changes and stop. The maintainer handles verification to conserve tokens. Only run builds, tests, lint, automated checks, manual CI dispatches or a separate diff review when the user explicitly requests them. This applies even when a linked workflow calls for verification. Automatic GitHub Actions runs are unaffected.
+
+When requested, run only the requested Gradle Wrapper tasks from the root. In PowerShell replace `sh ./gradlew` with `.\gradlew.bat`.
 
 - Build: `sh ./gradlew :androidApp:assembleDebug`
 - Local tests: `sh ./gradlew :androidApp:testDebugUnitTest :shared:testAndroidHostTest`
 - App lint: `sh ./gradlew :androidApp:lintDebug`
 - Connected tests: `sh ./gradlew :shared:connectedAndroidDeviceTest`
 
-Review the full diff, including new files. Report checks passed, failed and skipped with reasons. Separate emulator evidence from physical phone checks. Compilation alone cannot establish camera behavior.
+For an explicit review request, include new files in the diff review. For requested checks, report passes, failures and skips with reasons. Separate emulator evidence from physical phone checks. Compilation alone cannot establish camera behavior.
 
 ## Code Review Rules
 
