@@ -27,7 +27,7 @@ Prefer a compatible rear-facing camera and try other compatible cameras if neede
 
 A screen-owned CameraX session binds preview and capture together. The host retains the binding while the gallery is open and stops the hardware. When the camera route is committed and resumed, the host renews the preview surface request before reopening the camera. Predictive Back keeps the hardware stopped until the route change commits. Activity recreation closes the old session and creates a fresh one.
 
-All presets share the session's capture mode. Apply the selected JPEG quality and long-edge limit to the saved file while preserving the aspect ratio and avoiding upscaling. The saved pixel dimensions determine the output resolution. See the [camera backend ADR](adr/001-camera-backends.md) and [preset defaults](MVP.md#resolution-and-jpeg-quality-defaults).
+All presets share the session's capture mode. Apply the selected JPEG quality and long-edge limit to the saved file while preserving the aspect ratio and avoiding upscaling. The saved pixel dimensions determine the output resolution. See the [camera backend ADR](adr/001-camera-backends.md) and [preset defaults](specs/photo-capture.md#resolution-and-jpeg-quality-defaults).
 
 Publish the JPEG through MediaStore in `DCIM/JustShootCamera`. Android 7–9 requires the legacy storage grant for shared writes. On Android 10+, save the app's own photos without broad storage access and use the folder picker when the user requests access to older captures. Location tags require opt-in, a foreground grant, and a recent fix. See the [gallery](specs/photo-gallery.md) and [photo details](specs/photo-details.md) specifications.
 
