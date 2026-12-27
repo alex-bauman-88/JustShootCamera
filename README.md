@@ -34,7 +34,7 @@ All three presets share the same capture framing. The app scales the JPEG down w
 | Android camera and media | AndroidX Activity Compose, CameraX 1.7.0 with Camera2 and Compose viewfinder, MediaStore, AndroidX ExifInterface, Coil 3, Android location APIs |
 | Advertising and consent | Google Mobile Ads SDK with AdMob test banner and rewarded ads, Google User Messaging Platform (UMP) |
 | Build | Gradle 9.1 Wrapper, Kotlin DSL, Version Catalog, AGP 9.0.1, Android KMP library plugin |
-| CI/CD | GitHub Actions, automated builds, unit and instrumented tests, Android Lint, release signing, GitHub Releases |
+| CI/CD | GitHub Actions, automated builds, unit and instrumented tests, Android Lint, CodeQL, release signing, GitHub Releases |
 | Testing | Kotlin Test, JUnit 4, kotlinx-coroutines-test, MockK, AndroidX Test, Compose UI Test, Espresso |
 
 [Gradle version catalog](gradle/libs.versions.toml)
@@ -95,6 +95,14 @@ Once the workflow is on the default branch, open **Actions → Android CI → Ru
 To run app lint locally, use `sh ./gradlew :androidApp:lintDebug`.
 
 See the [development workflow](docs/DEVELOPMENT_WORKFLOW.md) and [coverage audit](docs/TEST_COVERAGE.md) for acceptance criteria, independent review and hardware checks.
+
+## CodeQL security analysis
+
+The [CodeQL workflow](.github/workflows/codeql.yml) uses GitHub's advanced setup. It runs on pushes to `main` that change Kotlin, Java, Gradle files or GitHub Actions definitions. Documentation-only changes skip the scan. There is no PR trigger or scheduled run.
+
+Two jobs run independently. The Java/Kotlin job analyzes the code compiled by the Android debug build, including shared sources. The Actions job scans workflow definitions without building Android. Neither job uses release signing secrets.
+
+To scan a branch manually, open **Actions → CodeQL → Run workflow**, select the branch and start the run. Check both jobs in **Actions** and review findings under **Security and quality → Code scanning**. CodeQL runs separately from Android CI and does not contribute to the required **CI result**.
 
 ## Optional advertising
 

@@ -26,7 +26,7 @@ Start a fresh review with the original requirements, approved baseline, complete
 
 ## 5. Verify the candidate and merge
 
-Record the revision and the [CI result](../README.md#android-ci) for the candidate. Check which jobs ran. When instrumentation is relevant, record a [manual emulator run](../README.md#run-ci-manually) for the same revision or a connected device run. After merging, check the separate run on `main` for integration failures. Verify hardware scenarios on a physical phone. Document unresolved risks in the [PR](../.github/PULL_REQUEST_TEMPLATE.md). The maintainer decides whether the evidence supports merging. Recheck affected stages after changes.
+Record the revision and the [CI result](../README.md#android-ci) for the candidate. Check which jobs ran. When instrumentation is relevant, record a [manual emulator run](../README.md#run-ci-manually) for the same revision or a connected device run. After merging, check the separate Android CI run on `main` for integration failures. When [CodeQL](../README.md#codeql-security-analysis) runs, confirm both analyses uploaded results for the merged revision and review new code scanning alerts. Verify hardware scenarios on a physical phone. Document unresolved risks in the [PR](../.github/PULL_REQUEST_TEMPLATE.md). The maintainer decides whether the evidence supports merging. Recheck affected stages after changes.
 
 ## Repository protections
 

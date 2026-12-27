@@ -1,0 +1,115 @@
+name: Bug report
+description: Report a problem with JustShootCamera on Android.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please report one problem at a time and [search existing issues](https://github.com/alex-bauman-88/JustShootCamera/issues?q=is%3Aissue) first.
+
+        **This report and its attachments will be public.** Remove personal details from screenshots and logs. Before sharing a photo, remove GPS coordinates and other sensitive EXIF metadata. If the problem involves location data, describe the result without posting your coordinates.
+
+  - type: input
+    id: app-version
+    attributes:
+      label: App version
+      description: Check the app info screen in Android settings. For a local build, include the commit if known.
+      placeholder: "1.0.1"
+    validations:
+      required: true
+
+  - type: input
+    id: manufacturer
+    attributes:
+      label: Device manufacturer
+      placeholder: Samsung
+    validations:
+      required: true
+
+  - type: input
+    id: device-model
+    attributes:
+      label: Device model
+      description: Include the model name or model number. Omit the serial number and IMEI.
+      placeholder: Galaxy S24 Ultra
+    validations:
+      required: true
+
+  - type: dropdown
+    id: android-version
+    attributes:
+      label: Android version
+      options:
+        - Android 17
+        - Android 16
+        - Android 15
+        - Android 14
+        - Android 13
+        - Android 12 or 12L
+        - Android 11
+        - Android 10
+        - Android 9
+        - Android 8.x
+        - Android 7.x
+        - Other (specify in Additional information)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: feature
+    attributes:
+      label: Affected feature
+      options:
+        - App startup or permissions
+        - Camera preview
+        - Focus or exposure lock
+        - Flash or torch
+        - Photo capture, JPEG quality or saving
+        - Composition grid
+        - Gallery or photo viewer
+        - Photo details, EXIF or geotagging
+        - Advertising or consent
+        - Other or unsure
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include any relevant settings and how often the problem occurs.
+      placeholder: |
+        1. Open the camera and select HIGH.
+        2. Take a photo in landscape orientation.
+        3. Open the photo in the gallery.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What happened instead? Include any error message you saw.
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional information
+      description: Add any relevant context, workarounds or sanitized screenshots.
+
+  - type: checkboxes
+    id: duplicate-check
+    attributes:
+      label: Duplicate check
+      options:
+        - label: I have searched existing issues for similar reports.
+          required: true

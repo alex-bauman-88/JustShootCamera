@@ -1,5 +1,7 @@
 # Contributing to JustShootCamera
 
+Pull requests are currently limited to repository collaborators. Bug reports, feedback, and feature suggestions are welcome through GitHub Issues and Discussions.
+
 Start with [setup and test commands](README.md#build-and-test). Use a branch from `main` and keep each pull request focused on one change. Follow the [architecture](docs/ARCHITECTURE.md) and [accepted decisions](docs/adr/).
 
 ## Choose the workflow
@@ -13,6 +15,8 @@ For complex changes or risks to user photos, permissions, location, consent, cam
 The maintainer handles verification by default. To conserve tokens, AI agents stop after the requested edits and perform checks or a separate review only on explicit request. This applies throughout the staged workflow. See [Android CI](README.md#android-ci) for automatic PR and post-merge checks. To run connected tests on GitHub, [start a manual run](README.md#run-ci-manually) on the PR branch with the emulator option enabled.
 
 For code changes run the debug build, both local test tasks and app lint. Run connected tests for changes to Android adapters, JPEG processing, gestures or navigation. Check camera behavior on a physical phone. Include model, Android version, steps and observed results. Record missing evidence and arrange verification before merging affected behavior.
+
+For security-sensitive changes, the maintainer can [run CodeQL manually](README.md#codeql-security-analysis) on the PR branch before merging. A passing Android CI result does not include CodeQL findings.
 
 Use synthetic fixtures. Keep personal captures, precise coordinates, device identifiers, signing material, local settings and build outputs out of patches and logs. Check the [privacy policy](docs/index.md) when changing data practices.
 
