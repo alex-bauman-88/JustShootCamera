@@ -27,7 +27,7 @@ Prefer a compatible rear-facing camera and try other compatible cameras if neede
 
 A screen-owned CameraX session binds preview and capture together. The host retains the binding while the gallery is open and stops the hardware. When the camera route is committed and resumed, the host renews the preview surface request before reopening the camera. Predictive Back keeps the hardware stopped until the route change commits. Activity recreation closes the old session and creates a fresh one.
 
-All presets share the session's capture mode. Apply the selected JPEG quality and long-edge limit to the saved file while preserving the aspect ratio and avoiding upscaling. The saved pixel dimensions determine the output resolution. See the [camera backend ADR](adr/001-camera-backends.md) and [preset defaults](MVP.md#resolution-and-jpeg-quality-defaults).
+All presets share the session's capture mode. Apply the selected JPEG quality and long-edge limit to the saved file while preserving the aspect ratio and avoiding upscaling. The saved pixel dimensions determine the output resolution. See the [camera backend ADR](adr/001-camera-backends.md) and [preset defaults](specs/photo-capture.md#resolution-and-jpeg-quality-defaults).
 
 Publish the JPEG through MediaStore in `DCIM/JustShootCamera`. Android 7–9 requires the legacy storage grant for shared writes. On Android 10+, save the app's own photos without broad storage access and use the folder picker when the user requests access to older captures. Location tags require opt-in, a foreground grant, and a recent fix. See the [gallery](specs/photo-gallery.md) and [photo details](specs/photo-details.md) specifications.
 
@@ -36,5 +36,7 @@ Publish the JPEG through MediaStore in `DCIM/JustShootCamera`. Android 7–9 req
 The Android entry point combines shared and platform modules using Koin with Koin Compiler Plugin. Use explicit bindings and constructor injection. Keep service lookup out of business logic and scope the camera dependencies to the screen owner. See the [dependency injection ADR](adr/003-dependency-injection.md).
 
 ## Verification
+
+The maintainer handles verification by default. To conserve tokens, AI agents stop after implementation and run only checks explicitly requested by the user.
 
 Use shared tests for domain rules and ViewModel state. Use Android host and instrumentation tests for adapter behavior. Verify camera capability, capture, and hardware lifecycle on a physical phone. See the [README](../README.md#build-and-test) for commands.

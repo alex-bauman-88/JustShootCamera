@@ -21,7 +21,7 @@ The platform UI supplies the viewfinder surface. The Android adapter uses one Ca
 
 ## Resolution semantics
 
-Expose `LOW`, `MEDIUM`, and `HIGH` as shared presets. The [product spec](../MVP.md#resolution-and-jpeg-quality-defaults) defines the output limits and quality. The platform chooses a supported capture configuration and processes the final JPEG to meet the selected preset. Verify the actual pixel dimensions of the saved image.
+Expose `LOW`, `MEDIUM`, and `HIGH` as shared presets. The [product spec](../specs/photo-capture.md#resolution-and-jpeg-quality-defaults) defines the output limits and quality. The platform chooses a supported capture configuration and processes the final JPEG to meet the selected preset. Verify the actual pixel dimensions of the saved image.
 
 ## Consequences
 

@@ -1,5 +1,7 @@
 # JustShootCamera MVP
 
+**Status: Historical.** Use the [capture specification](specs/photo-capture.md) for current requirements and [feature specifications](specs/) for subsequent changes. The original exclusions below do not constrain current development.
+
 This document records the original capture MVP for Android phones. The [README](../README.md) lists currently available features. iOS support is planned.
 
 ## Core feature

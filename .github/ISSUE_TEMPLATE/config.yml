@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Feature requests and ideas
+    url: https://github.com/alex-bauman-88/JustShootCamera/discussions
+    about: Suggest a new feature or discuss an improvement to JustShootCamera.
+  - name: Questions and support
+    url: https://github.com/alex-bauman-88/JustShootCamera/discussions
+    about: Ask how to use JustShootCamera or get help with your device.
