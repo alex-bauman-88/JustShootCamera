@@ -20,6 +20,20 @@ For security-sensitive changes, the maintainer can [run CodeQL manually](README.
 
 Use synthetic fixtures. Keep personal captures, precise coordinates, device identifiers, signing material, local settings and build outputs out of patches and logs. Check the [privacy policy](docs/index.md) when changing data practices.
 
+### Build tool upgrades
+
+Sync the project in Android Studio. Run the [local checks](README.md#build-and-test) and app lint, then run the connected suite on API 36. Check that each suite discovered and ran its tests. Repeat the debug build to check configuration cache reuse.
+
+With release signing configured locally, build both artifacts without publishing a release.
+
+```sh
+sh ./gradlew --no-configuration-cache :androidApp:assembleRelease :androidApp:bundleRelease
+```
+
+Keep the signing properties (`justShootReleaseStoreFile`, `justShootReleaseStorePassword` and `justShootReleaseKeyPassword`) outside the repository. If signing credentials are unavailable, record the release check as skipped.
+
+After merging, check the Gradle dependency submission on the merge commit. Compare the updated dependency graph and open Dependabot alerts with the pre-upgrade baseline. A successful submission confirms that GitHub received a snapshot. Review the resolved versions and dependency paths to determine which alerts were addressed.
+
 ## Pull requests and review
 
 Use the [PR template](.github/PULL_REQUEST_TEMPLATE.md). Link the relevant criteria and identify any changes to the verification baseline. Reviewers should compare the requirements, tests and full diff, including Gradle and workflow files. Resolve discrepancies and rerun affected checks before merge.
