@@ -28,12 +28,12 @@ All three presets share the same capture framing. The app scales the JPEG down w
 
 | Area | Technologies and configuration |
 | --- | --- |
-| Language and UI | Kotlin 2.4.10, Kotlin Multiplatform, Compose Multiplatform 1.11.1, Compose Compiler, Material 3 |
+| Language and UI | Kotlin 2.4.20, Kotlin Multiplatform, Compose Multiplatform 1.11.1, Compose Compiler, Material 3 |
 | State and navigation | AndroidX Lifecycle and ViewModel, Kotlin Coroutines and StateFlow, Navigation 3, Kotlinx Serialization |
-| Dependency injection | Koin 4.2.2 and Koin Compiler Plugin, with explicit modules and constructor injection |
+| Dependency injection | Koin 4.2.2 and Koin Compiler Plugin 1.2.4, with explicit modules and constructor injection |
 | Android camera and media | AndroidX Activity Compose, CameraX 1.7.0 with Camera2 and Compose viewfinder, MediaStore, AndroidX ExifInterface, Coil 3, Android location APIs |
 | Advertising and consent | Google Mobile Ads SDK with AdMob test banner and rewarded ads, Google User Messaging Platform (UMP) |
-| Build | Gradle 9.1 Wrapper, Kotlin DSL, Version Catalog, AGP 9.0.1, Android KMP library plugin |
+| Build | Gradle Wrapper 9.9.4, Kotlin DSL, Version Catalog, AGP 9.5.3, Android KMP library plugin |
 | CI/CD | GitHub Actions, automated builds, unit and instrumented tests, Android Lint, CodeQL, release signing, GitHub Releases |
 | Testing | Kotlin Test, JUnit 4, kotlinx-coroutines-test, MockK, AndroidX Test, Compose UI Test, Espresso |
 
@@ -51,6 +51,8 @@ All three presets share the same capture framing. The app scales the JPEG down w
 ## Build and test
 
 Use JDK 21 and Android SDK Platform 36. The app compiles and targets API 36, supports API 24 and up, and targets JVM 11 bytecode. The Gradle daemon requests Azul JDK 21. The Wrapper checks the Gradle distribution checksum, and local builds enable the Gradle build cache and configuration cache. [Wrapper settings](gradle/wrapper/gradle-wrapper.properties) · [Daemon JVM settings](gradle/gradle-daemon-jvm.properties) · [Gradle properties](gradle.properties) · [Android app configuration](androidApp/build.gradle.kts)
+
+For IDE builds, use an [Android Studio version that supports AGP 9.5](https://developer.android.com/build/releases/about-agp#android_gradle_plugin_and_android_studio_compatibility), such as Rabbit 2 (2026.2.2). Gradle 9.9.4 and AGP 9.5.3 exceed the [fully supported ranges for Kotlin Multiplatform 2.4.20](https://kotlinlang.org/docs/multiplatform/multiplatform-compatibility-guide.html). Check [Koin compiler plugin compatibility](https://github.com/InsertKoinIO/koin-compiler-plugin/releases/tag/1.2.4) before upgrading Kotlin.
 
 From the project root, run the debug build and both local test tasks.
 
