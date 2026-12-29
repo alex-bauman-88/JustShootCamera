@@ -11,6 +11,12 @@ kotlin {
     }
 }
 dependencies {
+    constraints {
+        implementation(libs.guava) {
+            because("Fix CVE-2026-102554 in transitive Guava dependencies")
+        }
+    }
+
     implementation(project(":shared"))
 
     implementation(libs.androidx.activity.compose)
